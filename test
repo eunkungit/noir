@@ -1,0 +1,17 @@
+key: test
+name: Notification Tagger
+summary: Identifies notification endpoints
+order: 3943
+tag:
+  tagger: Notification
+  description: Notification endpoint; review access.
+match:
+  any:
+    - path_segment: [notification, notifications]
+examples:
+  match:
+    - { url: /notifications }
+    - { method: POST, url: /api/notification/read }
+  no_match:
+    - { url: /blog/posts }
+    - { url: /catalog }
